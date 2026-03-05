@@ -1,0 +1,35 @@
+magazines = {"Господарочка": (14, 15000),
+    "Туристка": (25, 7000),
+    "Рукодільниця": (16, 9500),
+    "Модниця": (45, 10000),
+    "Науковиця": (22, 4000)}
+def Print(magazines):
+    for key, i in magazines.items():
+        print(key, "Ціна:", i[0], "Тираж:", i[1])
+def add(magazines):
+    name = input("Назва: ")
+    price = int(input("Ціна: "))
+    circulation = int(input("Тираж: "))
+    magazines[name] = (price, circulation)
+def Del(magazines):
+    name = input("Видалити журнал: ")
+    if name in magazines:
+        del magazines[name]
+    else:
+        print("Такого журналу немає")
+def aveg_price(magazines):
+    s = 0
+    count = 0
+    for i in magazines.values():
+        price = i[0]
+        circulation = i[1]
+        if circulation < 10000:
+            s += price
+            count += 1
+    if count > 0:
+        print("Середня вартість журналів з тиражем < 10000:", s / count)
+    else:
+        print("Журналів з таким тиражем немає")
+Print(magazines)
+print("")
+aveg_price(magazines)
